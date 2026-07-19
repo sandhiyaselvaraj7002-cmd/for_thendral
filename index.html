@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilingual Holy Bible & Tracker</title>
+  <link rel="stylesheet" href="style.css?v=1.2">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d46a84">
+</head>
+<body>
+
+  <!-- Top Global Navigation Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <h1>Specially Made For Thendral</h1>
+    </div>
+    <div class="header-actions">
+      <button id="theme-btn" class="icon-btn" aria-label="Toggle Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tab bar -->
+  <nav class="tab-bar">
+    <button id="nav-reader" class="tab-btn active">Bible Reader</button>
+    <button id="nav-plan" class="tab-btn">Reading Tracker</button>
+  </nav>
+
+  <main class="app-content">
+    
+    <!-- PANEL 1: BIBLE READER -->
+    <section id="view-reader" class="view-panel">
+      <div class="selector-card">
+        <div class="control-group full-width-control">
+          <label for="lang-view-select">Display Mode / காட்சி முறை</label>
+          <select id="lang-view-select">
+            <option value="parallel" selected>Parallel (Bilingual)</option>
+            <option value="tamil">தமிழ் மட்டும் (Tamil Only)</option>
+            <option value="english">English Only</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="book-select">Book / புத்தகம்</label>
+          <select id="book-select">
+            <!-- Old Testament / பழைய ஏற்பாடு -->
+            <option value="Genesis">Genesis / ஆதியாகமம்</option>
+            <option value="Exodus">Exodus / யாத்திராகமம்</option>
+            <option value="Leviticus">Leviticus / லேவியராகமம்</option>
+            <option value="Numbers">Numbers / எண்ணாகமம்</option>
+            <option value="Deuteronomy">Deuteronomy / உபாகமம்</option>
+            <option value="Joshua">Joshua / யோசுவா</option>
+            <option value="Judges">Judges / நியாயாதிபதிகள்</option>
+            <option value="Ruth">Ruth / ரூத்</option>
+            <option value="1 Samuel">1 Samuel / 1 சாமுவேல்</option>
+            <option value="2 Samuel">2 Samuel / 2 சாமுவேல்</option>
+            <option value="1 Kings">1 Kings / 1 இராஜாக்கள்</option>
+            <option value="2 Kings">2 Kings / 2 இராஜாக்கள்</option>
+            <option value="1 Chronicles">1 Chronicles / 1 நாளாகமம்</option>
+            <option value="2 Chronicles">2 Chronicles / 2 நாளாகமம்</option>
+            <option value="Ezra">Ezra / எஸ்றா</option>
+            <option value="Nehemiah">Nehemiah / நெகேமியா</option>
+            <option value="Esther">Esther / எஸ்தர்</option>
+            <option value="Job">Job / யோபு</option>
+            <option value="Psalms" selected>Psalms / சங்கீதம்</option>
+            <option value="Proverbs">Proverbs / நீதிமொழிகள்</option>
+            <option value="Ecclesiastes">Ecclesiastes / பிரசங்கி</option>
+            <option value="Song of Solomon">Song of Solomon / உன்னதப்பாட்டு</option>
+            <option value="Isaiah">Isaiah / ஏசாயா</option>
+            <option value="Jeremiah">Jeremiah / எரேமியா</option>
+            <option value="Lamentations">Lamentations / புலம்பல்</option>
+            <option value="Ezekiel">Ezekiel / எசேக்கியேல்</option>
+            <option value="Daniel">Daniel / தானியேல்</option>
+            <option value="Hosea">Hosea / ஓசியா</option>
+            <option value="Joel">Joel / யோவேல்</option>
+            <option value="Amos">Amos / ஆமோஸ்</option>
+            <option value="Obadiah">Obadiah / ஒபதியா</option>
+            <option value="Jonah">Jonah / யோனா</option>
+            <option value="Micah">Micah / மீகா</option>
+            <option value="Nahum">Nahum / நாகூம்</option>
+            <option value="Habakkuk">Habakkuk / ஆபகூக்</option>
+            <option value="Zephaniah">Zephaniah / செப்பனியா</option>
+            <option value="Haggai">Haggai / ஆகாய்</option>
+            <option value="Zechariah">Zechariah / சகரியா</option>
+            <option value="Malachi">Malachi / மல்கியா</option>
+            <!-- New Testament / புதிய ஏற்பாடு -->
+            <option value="Matthew">Matthew / மத்தேயு</option>
+            <option value="Mark">Mark / மாற்கு</option>
+            <option value="Luke">Luke / லூக்கா</option>
+            <option value="John">John / யோவான்</option>
+            <option value="Acts">Acts / அப்போஸ்தலர் நடபடிகள்</option>
+            <option value="Romans">Romans / ரோமர்</option>
+            <option value="1 Corinthians">1 Corinthians / 1 கொரிந்தியர்</option>
+            <option value="2 Corinthians">2 Corinthians / 2 கொரிந்தியர்</option>
+            <option value="Galatians">Galatians / கலாத்தியர்</option>
+            <option value="Ephesians">Ephesians / எபேசியர்</option>
+            <option value="Philippians">Philippians / பிலிப்பியர்</option>
+            <option value="Colossians">Colossians / கொলোசெயர்</option>
+            <option value="1 Thessalonians">1 Thessalonians / 1 தெசலோனிக்கேயர்</option>
+            <option value="2 Thessalonians">2 Thessalonians / 2 தெசலோனிக்கேயர்</option>
+            <option value="1 Timothy">1 Timothy / 1 தீமோத்தேயு</option>
+            <option value="2 Timothy">2 Timothy / 2 தீமோத்தேயு</option>
+            <option value="Titus">Titus / தீத்து</option>
+            <option value="Philemon">Philemon / பிலேமோன்</option>
+            <option value="Hebrews">Hebrews / எபிரெயர்</option>
+            <option value="James">James / யாக்கோபு</option>
+            <option value="1 Peter">1 Peter / 1 பேதுரு</option>
+            <option value="2 Peter">2 Peter / 2 பேதுரு</option>
+            <option value="1 John">1 John / 1 யோவான்</option>
+            <option value="2 John">2 John / 2 யோவான்</option>
+            <option value="3 John">3 John / 3 யோவான்</option>
+            <option value="Jude">Jude / யூதா</option>
+            <option value="Revelation">Revelation / வெளிப்படுத்தின விசேஷம்</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="chapter-select">Chapter / அதிகாரம்</label>
+          <select id="chapter-select">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <div class="reader-container">
+        <h2 id="chapter-title" class="chapter-header">Psalms 1</h2>
+        <div id="scripture-content" class="scripture-body">
+          <!-- Verses load here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: READING TRACKER -->
+    <section id="view-plan" class="view-panel hidden">
+      <div class="tracker-meta">
+        <h3>Reading Checklist</h3>
+        <p>Tap a card to mark it complete. Click the labels to jump directly to that chapter.</p>
+      </div>
+      <div id="todo-list" class="todo-grid-container">
+        <!-- Checklist items load here -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

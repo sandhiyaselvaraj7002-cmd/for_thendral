@@ -1,0 +1,265 @@
+:root {
+  --bg-primary: #fdf6f6;
+  --bg-surface: #ffffff;
+  --text-main: #2d2525;
+  --text-muted: #706262;
+  --primary-accent: #d46a84;
+  --primary-accent-hover: #b8536c;
+  --border-color: #eedada;
+  --card-completed: #f5eef0;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Georgia", Cambria, serif;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1516;
+  --bg-surface: #261f20;
+  --text-main: #f5eaea;
+  --text-muted: #bda5a8;
+  --primary-accent: #ff8fa9;
+  --primary-accent-hover: #ffb3c6;
+  --border-color: #3d3032;
+  --card-completed: #2f2225;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 40px;
+}
+
+.app-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary-accent);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.tab-bar {
+  display: flex;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0.9rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+  color: var(--primary-accent);
+  border-bottom-color: var(--primary-accent);
+}
+
+.app-content {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.selector-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.full-width-control {
+  grid-column: span 2;
+}
+
+.control-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.control-group select {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.reader-container {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+}
+
+.chapter-header {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--primary-accent);
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--bg-primary);
+  padding-bottom: 0.5rem;
+}
+
+/* Flexbox Layout Rows for Verses */
+.verse-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bg-primary);
+}
+
+.verse-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-accent);
+  background-color: var(--bg-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.verse-split-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Parallel Grid Alignment Mode */
+.verse-row.layout-parallel .verse-split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.text-tamil {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+.text-english {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Tracker styling layout profiles */
+.todo-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todo-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.todo-card.completed {
+  background-color: var(--card-completed);
+  opacity: 0.7;
+}
+
+.todo-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.todo-day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--bg-primary);
+  padding: 2px 6px;
+  color: var(--text-muted);
+}
+
+.todo-reading {
+  font-weight: 600;
+}
+
+.checkbox-wrapper input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-accent);
+  cursor: pointer;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 650px) {
+  /* Forces the dropdown selection box into a responsive list structure */
+  .selector-card {
+    grid-template-columns: 1fr;
+  }
+  
+  .full-width-control {
+    grid-column: span 1;
+  }
+
+  /* Parallel view structure defaults to stacked view layout */
+  .verse-row.layout-parallel .verse-split-container {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
